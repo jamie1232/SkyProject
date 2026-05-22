@@ -1,0 +1,100 @@
+<!--AUTHOR:Jack Connolly-->
+
+{% load static %} <!-- load static folder-->
+<link rel="stylesheet" href="{% static 'css/Teams/teams.css' %}"> <!-- directly load the css since we arent extending from a template-->
+<table class="teams-table"> <!-- create a table to display the teams-->
+    <thead> <!-- table headers -->
+        <tr class="column-header-row">
+            <th style="width: 15%;">Team Name</th> <!-- using style="width: x" to be able to easily adjust individual headers -->
+            <th style="width: 15%;">Team Manager</th>
+            <th style="width: 15%;">Team Department</th>
+            <th style="width: 20%;">Team Repository</th>
+            <th style="width: 15%;">Team Skills</th>
+            <th style="width: 30%;">Team Dependencies</th>
+            <th style="width: 15%;">Contact Team</th>
+        </tr>
+    </thead>
+    <tbody> <!-- main body for the table -->
+        {% for team in teams %}  <!-- check each team within the list of active teams -->
+        <tr>
+            <td class="team-name-cell" onclick="toggleSubsection('detail-{{ team.teamID }}')" style="cursor: pointer;"> <!-- display team name and when team name clicked toggle subsection for more info-->
+                <strong>
+                    {{ team.teamName }} <!-- display teams name in bold -->
+                </strong>
+            </td>
+            <td>
+                <div class="scroll-cell">
+                    {{ team.get_manager }} <!-- display teams manager -->
+                </div>
+            </td>
+            <td>
+                <div class="scroll-cell">
+                    {{ team.get_department }} <!-- display teams department -->
+                </div>
+            </td>
+            <td>
+                <div class="scroll-cell">
+                    {{ team.get_project }} <!-- display teams project URL-->
+                </div>
+            </td>
+            <td>
+                <div class="scroll-cell">
+                    {{ team.get_skills }} <!-- get skills of each member in a team-->
+                </div>
+            </td>
+            <td>
+                <div class="scroll-cell">
+                    {{ team.get_dependencies }} <!-- get dependendies for a team -->
+                </div>
+            </td>
+            <td class="actions-cell">
+                <button type="button" class="email-team-button" onclick="location.href='{% url 'messaging:compose' %}?to={{ team.managerID|urlencode }}'"> <!-- button that when clicked will redirect to the compose message prefilled with the teams contact email-->
+                    Email
+                </button>
+                <button type="button" class="schedule-meeting-button" onclick="location.href='{% url 'schedule' %}?team={{ team.teamName|urlencode }}'"> 
+                    Schedule
+                </button>
+            </td>
+        </tr>
+        <tr id="detail-{{ team.teamID }}" class="team-subsection collapsed"> <!-- extra details for a team that are hidden by default until the team name is clicked and the class changes from collapsed > expanded-->
+            <td colspan="7">
+                <div class="subsection-wrapper">
+                    <h4>Team Name</h4>
+                    <p>{{ team.teamName }}</p>
+                    
+                    <h4>Department</h4>
+                    <p>{{ team.get_department }}</p>
+                    
+                    <h4>Manager</h4>
+                    <p>{{ team.get_manager }}</p>
+                    
+                    <h4>Dependencies</h4>
+                    <p>{{ team.get_dependencies }}</p>
+                    
+                    <h4>Repositories</h4>
+                    <p>{{ team.get_project }}</p>
+
+                    <h4>Development Focus Areas / Team Purpose</h4>
+                    <p>{{ team.get_focuses }}</p>
+                    
+                    <h4>Contact</h4>
+                    <p>{{ team.contact|default:"No email" }}</p>
+                    
+                    <h4>Extra Channels</h4>
+                    <p>{{ team.get_channels }}</p>
+                    
+                    <h4>Description</h4>
+                    <p>{{ team.teamDescription|default:"No description" }}</p>
+                    
+                    <h4>Team Members</h4>
+                    <p>{{ team.get_members }}</p>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="no-results">No Teams Found.</td> <!-- if there is nothing displayed / found then it will show "no teams found" -->
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

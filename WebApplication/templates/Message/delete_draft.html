@@ -1,0 +1,32 @@
+
+<!--AUTHOR:Musa Syfullah Hamzah-->
+
+
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}Delete Draft - Sky Engineering{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Message/messages.css' %} ?v=99">
+{% endblock %}
+
+{% block content %}
+<section class="message-card">
+    <h1>Delete Draft</h1>
+
+    <div class="message-item">
+        <p>Are you sure you want to delete this draft?</p>
+        <p><strong>Subject:</strong> {{ draft.subject|default:"No subject" }}</p>
+        <p><strong>To:</strong> {{ draft.recipient.username|default:"Not selected" }}</p>
+        <p><strong>Last updated:</strong> {{ draft.updated_at|date:"d/m/Y H:i" }}</p>
+        <p>{{ draft.body|truncatechars:120 }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="danger-btn">Yes, delete</button>
+        <a class="secondary-btn" href="{% url 'messaging:drafts' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,229 @@
+/* Author : Musa Syfullah Hamzah , Jamie Buttigieg */
+
+/* Main dashboard card container with gradient border */
+.dashboard-card {
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(var(--panel-colour), var(--panel-colour)) padding-box,
+        linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)) border-box;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Top row with heading and grid/list toggle */
+.dashboard-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Gradient text for headings inside dashboard card */
+.dashboard-card h1,
+.dashboard-card h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle text below the dashboard heading */
+.dashboard-subtitle {
+    color: #6d5aa8;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+/* Grid/List toggle buttons */
+.view-toggle {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.view-toggle a {
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #e6e6eb;
+    color: var(--text-colour);
+    font-weight: 600;
+    border: 1px solid #c9c9d3;
+    transition: 0.2s ease;
+}
+
+.view-toggle a.active-toggle {
+    color: white;
+    border: none;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+}
+
+/* Responsive grid for stat boxes */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+/* List version for stat boxes */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Individual stat box card */
+.stat-box {
+    background: #fcfcfd;
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid #d6d6de;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Label text inside a stat box */
+.stat-label {
+    font-size: 14px;
+    color: #6d5aa8;
+}
+
+/* Large number value inside a stat box */
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-colour);
+}
+
+/* Responsive grid for dashboard navigation tiles */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* List mode for dashboard tiles */
+.dashboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Clickable navigation tile */
+.dashboard-tile {
+    display: block;
+    text-decoration: none;
+    background: #fcfcfd;
+    border: 1.5px dashed #8c8c94;
+    border-radius: 22px;
+    padding: 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Lift effect and border highlight on hover */
+.dashboard-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--grad-2);
+}
+
+/* Tile heading */
+.dashboard-tile h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--text-colour);
+}
+
+/* Tile description text */
+.dashboard-tile p {
+    color: #6d5aa8;
+    font-size: 14px;
+}
+
+/* Activity section layout */
+.activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.activity-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-header {
+    margin-bottom: 12px;
+}
+
+.activity-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--text-colour);
+}
+
+/* Individual activity feed item */
+.activity-item {
+    background: #fcfcfd;
+    border: 1.5px dashed #8c8c94;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+}
+
+/* Activity item title */
+.activity-item strong {
+    display: block;
+    color: var(--text-colour);
+    margin-bottom: 6px;
+}
+
+/* Activity item description */
+.activity-item p {
+    color: #6d5aa8;
+    margin-bottom: 6px;
+}
+
+/* Activity item timestamp or secondary info */
+.activity-item span {
+    font-size: 13px;
+    color: #8b82b2;
+}
+
+/* Empty state message when no activity is present */
+.empty-state {
+    background: #fcfcfd;
+    border-radius: 18px;
+    padding: 18px;
+    color: #6d5aa8;
+}
+
+/* Responsive behaviour */
+@media (max-width: 900px) {
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-card h1,
+    .dashboard-card h2 {
+        font-size: 28px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+}

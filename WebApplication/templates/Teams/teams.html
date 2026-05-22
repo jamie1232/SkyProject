@@ -1,0 +1,48 @@
+<!--AUTHOR:Jack Connolly-->
+
+{% extends "base2.html" %} <!-- implement base template-->
+{% load static %} <!-- load static folder-->
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'css/Teams/teams.css' %}"> <!-- load teams.css from static for extra css elements-->
+{% endblock %}
+{% block title %}Teams{% endblock %} <!-- change site title -->
+{% block content %} <!-- content to inserted into templates block content section -->
+
+<section class="form-card">   <!-- general container -->
+
+    <h1>Teams</h1>
+    <p class="subtitle">Search for active teams</p> <!-- heading + subtitle -->
+    
+    <div class="team-search-container"> <!-- text input field so users can search by team, manager or department name -->
+        <input type="text" id="team-search" placeholder="Search by Team, Manager or Department Name..." class="team-search">
+        <div id="results-display" class="results-display"> <!-- div to contain results of search via filtering in separate html page -->
+            {% include "Teams/team_results.html" %} <!-- allows us to open the team results page within the teams page-->
+        </div>
+    </div>
+
+    <script>
+        const teamSearch = document.getElementById("team-search");
+        const resultsDisplay = document.getElementById("results-display"); //get elements for search input and results display
+        
+        teamSearch.addEventListener("input", function() { //create event listener for when user searches for a team
+            const userSearch = this.value; //capture whatever user types in input field
+            fetch(`?q=${userSearch}`, { //send request to server that queries with whatever was typed by the user
+                headers: {"X-Requested-With": "XMLHttpRequest"} //send the request as an AJAX request so the page live updates rather than having to search
+            })
+            .then(response => response.text()) //convert the response from the server to text 
+            .then(html => { resultsDisplay.innerHTML = html;}); //replaces the current list of teams with the filtered one returned by the server
+        });
+
+        function toggleSubsection(id) { //creating a function to allow a user to see more details about a team when clicked on
+            const team = document.getElementById(id); //get the id for the team that was clicked on
+            if (team.classList.contains("collapsed")) { 
+                team.classList.remove("collapsed"); //checks if the teams details are currently hidden or not
+                team.classList.add("expanded"); //if team details are hidden then the team is added to the expanded list and the details are then shown
+            } else {
+                team.classList.remove("expanded"); //if the team details are already being shown then the team is removed from the expanded list and added to collapsed
+                team.classList.add("collapsed");
+            }
+        }
+    </script>
+</section>    
+{% endblock %}

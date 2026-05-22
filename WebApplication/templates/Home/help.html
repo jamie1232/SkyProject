@@ -1,0 +1,212 @@
+<!-- # AUTHOR:Jamie Buttigieg -->
+{% extends "base1.html" %}
+{% load static %}
+
+{% block title %}Help - Sky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Home/help.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Main layout container for help page -->
+<div class="help-layout">
+
+  <!-- Sidebar with help sections -->
+  <aside class="help-sidebar">
+
+    <!-- Account & Access section -->
+    <div class="help-section">
+      <h3>Account &amp; Access</h3>
+      <ul>
+        <a href="#how-to-login" class="help-link active">> How to Log In</a></li>
+        <a href="#how-to-register" class="help-link">> How to Register a New Account</a></li>
+        <a href="#reset-password" class="help-link">> How to Reset Your Password</a></li>
+        <a href="#account-lockout" class="help-link">> Account Lockout &amp; Recovery</a></li>
+        <a href="#managing-profile" class="help-link">> Managing Your Profile</a></li>
+        <a href="#updating-contact" class="help-link">> Updating Your Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Getting Started section -->
+    <div class="help-section">
+      <h3>Getting Started</h3>
+      <ul>
+        <a href="#overview" class="help-link">> Overview of the System</a></li>
+        <a href="#ui-layout" class="help-link">> Understanding the User Interface (UI Layout)</a></li>
+        <a href="#main-menu" class="help-link">> Navigating the Main Menu</a></li>
+        <a href="#key-features" class="help-link">> Where to Find Key Features</a></li>
+        <a href="#search-filters" class="help-link">> Using Search &amp; Filters</a></li>
+        <a href="#notifications" class="help-link">> Notifications &amp; Alerts</a></li>
+        <a href="#accessibility" class="help-link">> Accessibility Features</a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- Main content area with help articles -->
+  <main class="help-content">
+
+    <!-- How to Log In article -->
+    <article id="how-to-login" class="help-article active-article">
+      <h1>How to Log In</h1>
+      <hr>
+      <h2>Getting Your Login Credentials</h2>
+      <p>In most cases, your team or department will provide you with a username and password. If you have not received login credentials, you may:</p>
+      <ul>
+        >Register for a new account by clicking <strong>Register</strong> or <strong>Create Account</strong></li>
+        >Refer to the registration help section available in the sidebar</li>
+        >Contact your system administrator or support team for assistance</li>
+      </ul>
+      <h2>Signing In to Your Account</h2>
+      <p>To sign in:</p>
+      <ol>
+        >Enter your username in the <strong>Username</strong> field</li>
+        >Enter your password in the <strong>Password</strong> field</li>
+        ><a href="{% url 'login' %}">Sign In</a> is at the top right on the navigation bar</li>
+      </ol>
+    </article>
+
+    <!-- How to Register article -->
+    <article id="how-to-register" class="help-article">
+      <h1>How to Register a New Account</h1>
+      <hr>
+      <h2>Creating Your Account</h2>
+      <p>To register for a new account:</p>
+      <ol>
+        >Click <strong>Sign Up</strong> in the navigation bar</li>
+        >Enter a unique username</li>
+        >Enter a secure password and confirm it</li>
+        >Click <strong>Create Account</strong></li>
+      </ol>
+      <p>Once registered you will be redirected to the login page to sign in with your new credentials.</p>
+    </article>
+
+    <!-- Reset Password article -->
+    <article id="reset-password" class="help-article">
+      <h1>How to Reset Your Password</h1>
+      <hr>
+      <h2>Resetting a Forgotten Password</h2>
+      <p>If you have forgotten your password:</p>
+      <ol>
+        >Go to the <strong>Sign In</strong> page</li>
+        >Click the <strong>Forgot password?</strong> link below the login form</li>
+        >Follow the on-screen instructions to reset your password</li>
+      </ol>
+    </article>
+
+    <!-- Account Lockout article -->
+    <article id="account-lockout" class="help-article">
+      <h1>Account Lockout &amp; Recovery</h1>
+      <hr>
+      <h2>If Your Account Is Locked</h2>
+      <p>Accounts may be locked after multiple failed login attempts. To recover access:</p>
+      <ul>
+        >Use the <strong>Forgot password?</strong> link to reset your password</li>
+        >Contact your system administrator if the issue persists</li>
+      </ul>
+    </article>
+
+    <!-- Managing Profile article -->
+    <article id="managing-profile" class="help-article">
+      <h1>Managing Your Profile</h1>
+      <hr>
+      <p>You can manage your profile settings by navigating to <strong>Profile</strong> in the sidebar once logged in. From there you can update your display name and account preferences.</p>
+    </article>
+
+    <!-- Updating Contact article -->
+    <article id="updating-contact" class="help-article">
+      <h1>Updating Your Contact</h1>
+      <hr>
+      <p>To update your contact details navigate to <strong>Profile</strong> in the sidebar and edit your contact information. Save changes by clicking the update button.</p>
+    </article>
+
+    <!-- Overview article -->
+    <article id="overview" class="help-article">
+      <h1>Overview of the System</h1>
+      <hr>
+      <p>The Sky Engineering Web Application is a team management platform that allows departments and teams to manage projects, schedules, members, and communications all in one place.</p>
+    </article>
+
+    <!-- UI Layout article -->
+    <article id="ui-layout" class="help-article">
+      <h1>Understanding the User Interface (UI Layout)</h1>
+      <hr>
+      <p>The interface is split into two main areas:</p>
+      <ul>
+        ><strong>Top navigation bar</strong> — links to Home, Help, Contact Support, Sign Up and Sign In</li>
+        <p></p>
+        ><strong>Sidebar</strong> — available after login, provides access to Dashboard, Teams, Departments, Schedule, Reports and Profile</li>
+      </ul>
+    </article>
+
+    <!-- Main Menu article -->
+    <article id="main-menu" class="help-article">
+      <h1>Navigating the Main Menu</h1>
+      <hr>
+      <p>The main menu is the sidebar visible after logging in. Click any item to navigate to that section of the application.</p>
+    </article>
+
+    <!-- Key Features article -->
+    <article id="key-features" class="help-article">
+      <h1>Where to Find Key Features</h1>
+      <hr>
+      <ul>
+        ><strong>Schedule</strong> — create and manage team meetings</li>
+        <p></p>
+        ><strong>Teams</strong> — view team details and members</li>
+        <p></p>
+        ><strong>Departments</strong> — browse department information</li>
+        <p></p>
+        ><strong>Reports</strong> — view activity reports</li>
+      </ul>
+    </article>
+
+    <!-- Search & Filters article -->
+    <article id="search-filters" class="help-article">
+      <h1>Using Search &amp; Filters</h1>
+      <hr>
+      <p>Where available, use the search bar at the top of a section to find teams, meetings or records by name. Filters allow you to narrow results by date, department or status.</p>
+    </article>
+
+    <!-- Notifications article -->
+    <article id="notifications" class="help-article">
+      <h1>Notifications &amp; Alerts</h1>
+      <hr>
+      <p>System notifications appear as banners at the top of the page after key actions such as scheduling a meeting or updating your profile. These disappear automatically after a few seconds.</p>
+    </article>
+
+    <!-- Accessibility article -->
+    <article id="accessibility" class="help-article">
+      <h1>Accessibility Features</h1>
+      <hr>
+      <p>The application is built to be keyboard navigable and uses sufficient colour contrast throughout. If you require additional accessibility support please contact your system administrator.</p>
+    </article>
+
+  </main>
+</div>
+
+<!-- JavaScript for handling help link clicks and article switching -->
+<script>
+  // Select all help links and articles
+  const links = document.querySelectorAll('.help-link');
+  const articles = document.querySelectorAll('.help-article');
+
+  // Add click event listener to each link
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      // Remove active class from all links
+      links.forEach(l => l.classList.remove('active'));
+      // Add active class to clicked link
+      link.classList.add('active');
+      // Get target article ID
+      const target = link.getAttribute('href').replace('#', '');
+      // Toggle active-article class based on target
+      articles.forEach(function (article) {
+        article.classList.toggle('active-article', article.id === target);
+      });
+    });
+  });
+</script>
+{% endblock %}

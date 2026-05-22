@@ -1,0 +1,46 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}{{ department.department_name }} - Sky Engineering{% endblock %}
+
+{% block content %}
+<section class="form-card" style="padding: 2rem";>
+  <a href="{% url 'departments' %}" style="display: inline-block; margin-bottom: 1rem;">&larr; All departments</a>
+
+  <h1>{{ department.department_name }}</h1>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff;">
+      <h2 style="margin-top: 0; font-size: 1.1rem;">Department Head</h2>
+      <p>{{ head_name|default:"Not assigned" }}</p>
+    </div>
+
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff;">
+      <h2 style="margin-top: 0; font-size: 1.1rem;">Specialisation</h2>
+      <p>{{ department.department_description|default:"Not specified" }}</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff;">
+    <h2 style="margin-top: 0; font-size: 1.1rem;">
+      Teams in this Department
+      <span style="background: #eee; padding: 0.2rem 0.5rem; border-radius: 12px; font-size: 0.85rem; color: #555;">
+        {{ teams|length }}
+      </span>
+    </h2>
+
+    {% if teams %}
+      <ul style="margin: 0; padding-left: 1.5rem; max-height:500px; overflow-y:auto;">
+        {% for team in teams %}
+          <li style="margin: 0.4rem 0; padding-bottom:20px;">
+            <strong>{{ team.teamName }}</strong>
+            <div><span style="font-weight: 600;">Team Type:</span> {{ team.get_focuses | default:"Standard"}}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p style="color: #666;">No active teams in this department yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

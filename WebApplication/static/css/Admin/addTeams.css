@@ -1,0 +1,220 @@
+/* AUTHOR:Jack Connolly */
+
+:root {
+    --grad-1: #cf673f;
+    --grad-2: #d84f8d;
+    --grad-3: #5d54f5;
+    --error-colour: #d62839;
+    --success-colour: #2f8f5b;
+    --input-bg: #fafafc;
+    --input-border: #b9b9c2;
+    --text-colour: #4f2ca3;
+    --panel-colour: #f6f6f8;
+}
+
+.form-card h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-card {
+    margin-bottom: 24px;
+}
+
+.subtitle {
+    color: var(--text-colour);
+    opacity: 0.8;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-colour);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1.5px solid var(--input-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 15px;
+    background: var(--input-bg);
+    color: var(--text-colour);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #8b82b2;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.form-input:focus {
+    border-color: var(--grad-2);
+    box-shadow: 0 0 0 3px rgba(216, 79, 141, 0.12);
+    background: white;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.field select {
+    appearance: auto;
+    cursor: pointer;
+    min-height: 52px;
+}
+
+.counter {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6e5aae;
+    text-align: right;
+}
+
+.error {
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--error-colour);
+}
+
+.input-error {
+    border-color: var(--error-colour) !important;
+    background: #fff4f4 !important;
+}
+
+.submit-btn {
+    color: white;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    margin-left: 10px;
+    width: fit-content;
+    padding: 14px 40px;
+}
+
+.submit-btn:hover, .secondary-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.member-picker {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.member-picker select {
+    flex: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.add-member-button {
+    background: #4f2ca3;
+    color: white;
+    border: 1.5px solid #4f2ca3;
+    border-radius: 0 16px 16px 0;
+    padding: 0 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.add-member-button:hover {
+    opacity: 0.9;
+}
+
+.member-tags-container {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border: 1.5px dashed var(--input-border);
+    border-radius: 16px;
+    min-height: 50px;
+}
+
+.newMember button {
+    width: 20px; 
+    height: 20px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    cursor: pointer;
+    font-size: 16px;
+    padding-top: 2px;
+    line-height: 0;
+    color: var(--text-colour);
+    background: #e6e6eb;
+    border: 1px solid #c9c9d3;
+}
+
+.newMember {
+    background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+    color: white;
+    padding: 10px 18px; 
+    font-size: 16px; 
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.error-text {
+    color: #ff4d4d; 
+    margin-top: 10px; 
+    display: none; 
+    font-size: 14px; 
+    font-weight: 600;
+}
+
+.messages-success {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--success-colour, #28a745) !important;
+}
+
+.messages-error {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--error-colour, #dc3545) !important;
+}

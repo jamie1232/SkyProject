@@ -1,0 +1,158 @@
+<!--AUTHOR:Jack Connolly-->
+
+{% extends "base2.html" %} <!-- extending from base2 template-->
+{% load static %} <!-- loading static folder -->
+{% block extra_css %} <!-- loading extra css elements-->
+<link rel="stylesheet" href="{% static 'css/Admin/addTeams.css' %}">
+{% endblock %}
+{% block title %}Add Teams{% endblock %} <!-- setting title of page -->
+{% block content %} <!-- content to be inserted into templates block content section -->
+    <section class="form-card"> <!--main container to align with .css -->
+        <h1>Add New Team</h1> <!-- header -->
+        <p class="subtitle">Create a new team</p> <!-- subtitle for header -->
+        {% if messages %} <!-- check if there are django messages stored -->
+            {% for message in messages %} <!-- display all messages stored-->
+                <div class="messages-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post"> <!-- when submitting send a POST request-->
+            {% csrf_token %} <!-- security measure to prevent XSS -->
+            <div class="form-grid"> <!-- container for the form -->
+                <div class="field"> <!-- input field -->
+                    <label for="teamName">Team Name <span class="required-star">*</span></label>
+                    <input type="text" name="teamName" id="teamName" placeholder="Team Name" required> <!-- make team name a required field -->
+                    <small class="error">{{ form.teamName.errors|striptags }}</small> <!-- ensure team name is valid -->
+                </div>
+                
+                <div class="field">
+                    <label for="department">Department <span class="required-star">*</span></label>
+                    <select name="department" id="department" required>
+                        <option value="" disabled selected>Select a Department</option>
+                        {% for dept in departments %} <!-- go through list of departments in the departments list defined in views -->
+                            <option value="{{ dept.departmentID }}">{{ dept.departmentName }}</option> <!-- make each option a department -->
+                        {% endfor %}
+                    </select>
+                    <small class="error">{{ form.department.errors|striptags }}</small> <!-- ensure department is valid -->
+                </div>
+
+                <div class="field">
+                    <label for="manager">Manager <span class="required-star">*</span></label>
+                    <select name="manager" id="manager" required>
+                        <option value="" disabled selected>Select a Manager</option>
+                        {% for eng in engineers %} <!-- goes through list of engineers in the database-->
+                            <option value="{{ eng.id }}">{{ eng.name }}</option> <!-- displays each engineer as an option via their username -->
+                        {% endfor %}
+                    </select>
+                    <small class="error">{{ form.manager.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="contactEmail">Contact Email</label>
+                    <input type="email" name="contactEmail" id="contactEmail" placeholder="e.g. team@company.co.uk"> <!-- get user to enter a valid email address-->
+                    {% if form.contactEmail.errors %}
+                        <small class="error">{{ form.contactEmail.errors|striptags }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="project">Project URL</label>
+                    <select name="project" id="project" required>
+                        <option value="" disabled selected>Select a Project URL</option>
+                        <option value="None">None</option> <!-- option for none in case of no project URL -->
+                        {% for repo in repositories %}
+                            <option value="{{ repo.id }}">{{ repo.url }}</option> <!-- create dropdown menu containing all the URLs in the database for projects -->
+                        {% endfor %}
+                    </select>
+                    <small class="error">{{ form.project.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="teamStatus">Team Status <span class="required-star">*</span></label>
+                    <select name="teamStatus" id="teamStatus" required>
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option> <!--Available team statuses-->
+                    </select>
+                    <small class="error">{{ form.teamStatus.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="teamDescription">Description</label>
+                    <textarea name="teamDescription" id="teamDescription" placeholder="Enter Team Description..." maxlength="500" oninput="updateCounter(this)"></textarea> <!-- text area for team description -->
+                    <div class="counter"><span id="char-count">0</span>/500 characters</div> <!-- div area to update the number of characters in the description -->
+                    <small class="error">{{ form.teamDescription.errors|striptags }}</small>
+                </div>
+
+                <div class="field full-width">
+                    <label for="engineer-select">Add Team Members<span class="required-star">*</span></label> <!-- div to select members -->
+                    <div class="member-picker">
+                        <select id="engineer-select">
+                            <option value="" disabled selected>Choose an engineer...</option>
+                            {% for eng in engineers %}
+                                <option value="{{ eng.id }}" data-name="{{ eng.name }}">{{ eng.name }}</option> <!-- display a dropdown menu containing all engineers in the database -->
+                            {% endfor %}
+                        </select>
+                        <button type="button" id="add-member-button" class="add-member-button">Add</button> <!-- button to add selected member to list -->
+                    </div>
+
+                    <div id="selected-members-list" class="member-tags-container"></div> <!-- div showing the selected members -->
+                    <div id="hidden-container"></div> <!-- div to hold the added members -->
+                    <div id="member-error" class="error-text"> <!-- div to display error in case of invalid team-->
+                        A team must have at least 5 members.
+                    </div> <!-- error displayed if team doesnt have a minimum of 5 members -->
+                </div>
+
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">Create Team</button> <!-- submit button to POST the team to the database-->
+        </form>
+    </section>
+    <script>
+        function updateCounter(textarea) {
+            const count = textarea.value.length;
+            document.getElementById("char-count").innerText = count; //function to display the number of characters in the team description area
+        }
+
+        const select = document.getElementById("engineer-select"); //get all the elements for adding a team member
+        const button = document.getElementById("add-member-button");
+        const hiddenInputsContainer = document.getElementById("hidden-container")
+        const list = document.getElementById("selected-members-list");
+        const memberError = document.getElementById("member-error");
+        const form = document.querySelector("form");
+        const addedMembers = new Set(); //ensure only unique team members can be added to a team
+        button.addEventListener("click", () => { //when the add button is pressed
+            const id = select.value; 
+            const name = select.options[select.selectedIndex].getAttribute("data-name");
+            if (id && !addedMembers.has(id)) { //check if member is already added
+                addedMembers.add(id); //if member is not already added then add to addedMembers
+                if (addedMembers.size >= 5) { 
+                    memberError.style.display = "none"; //if the number of members is more than 5 when error was displayed then change display to none
+                }
+                const newMember = document.createElement("div");
+                const hiddenInput = document.createElement("input");
+                newMember.className = "newMember";
+                newMember.innerHTML = `<span>${name}</span><button type="button" onclick="removeMember('${id}', this)">&times;</button>`; //create new div element with team member name and a X button to remove them
+                list.appendChild(newMember); //add the new member to the members list
+                hiddenInput.type = "hidden";
+                hiddenInput.name = "members";
+                hiddenInput.value = id;
+                hiddenInput.id = `input-${id}`;
+                hiddenInputsContainer.appendChild(hiddenInput); //takes the added users id and holds it in the hiddenContainer so it can use the ids when addign to the database
+                select.value = "";
+            }
+        });
+
+        function removeMember(id, buttonElement) {
+            addedMembers.delete(id); //when button pressed remove the member with the corresponding ID
+            buttonElement.parentElement.remove();
+            const input = document.getElementById(`input-${id}`);
+            if (input) input.remove();
+        }
+
+        form.addEventListener("submit", (event) => { //when submitting the form check if number of members is valid
+            if (addedMembers.size < 5) {
+                event.preventDefault();
+                memberError.style.display = "block"; //make member error visible
+                memberError.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        });
+    </script>
+{%endblock%}

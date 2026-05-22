@@ -1,0 +1,36 @@
+<!--AUTHOR:Musa Syfullah Hamzah-->
+
+
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}Sent Messages - Sky Engineering{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Message/messages.css' %} ?v=99">
+{% endblock %}
+
+{% block content %}
+<section class="message-card">
+    <h1>Sent</h1>
+
+    <div class="message-nav">
+        <a href="{% url 'messaging:compose' %}">New Message</a>
+        <a href="{% url 'messaging:inbox' %}">Inbox</a>
+        <a href="{% url 'messaging:drafts' %}">Drafts</a>
+    </div>
+
+    {% for message in messages %}
+        <div class="message-item">
+            <a href="{% url 'messaging:detail' message.pk %}">
+                {{ message.subject|default:"No subject" }}
+            </a>
+            <p><strong>To:</strong> {{ message.recipient.username }}</p>
+            <p><strong>Sent at:</strong> {{ message.sent_at|date:"d/m/Y H:i" }}</p>
+            <p>{{ message.body|truncatechars:80 }}</p>
+        </div>
+    {% empty %}
+        <p class="empty-message">No sent messages.</p>
+    {% endfor %}
+</section>
+{% endblock %}

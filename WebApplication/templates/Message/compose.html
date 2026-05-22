@@ -1,0 +1,55 @@
+<!--AUTHOR:Musa Syfullah Hamzah-->
+
+
+
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}{% if draft %}Edit Draft{% else %}Compose Message{% endif %} - Sky Engineering{% endblock %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'css/Message/messages.css' %} ?v=99">
+{% endblock %}
+
+{% block content %}
+<section class="compose-card">
+    <h1>{% if draft %}Edit Draft{% else %}Compose Message{% endif %}</h1>
+
+    <div class="message-nav">
+        <a href="{% url 'messaging:inbox' %}">Inbox</a>
+        <a href="{% url 'messaging:sent' %}">Sent</a>
+        <a href="{% url 'messaging:drafts' %}">Drafts</a>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <label for="{{ form.recipient.id_for_label }}">Recipient</label>
+            {{ form.recipient }}
+            {% if form.recipient.errors %}
+                <small class="error">{{ form.recipient.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <label for="{{ form.subject.id_for_label }}">Subject</label>
+            {{ form.subject }}
+            {% if form.subject.errors %}
+                <small class="error">{{ form.subject.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <label for="{{ form.body.id_for_label }}">Message</label>
+            {{ form.body }}
+            {% if form.body.errors %}
+                <small class="error">{{ form.body.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <button type="submit" name="action" value="send" class="primary-btn">Send</button>
+        <button type="submit" name="action" value="save_draft" class="secondary-btn">Save Draft</button>
+    </form>
+</section>
+{% endblock %}

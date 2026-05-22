@@ -1,0 +1,128 @@
+:root {
+    --bg-colour: #ececef;
+    --panel-colour: #f6f6f8;
+    --header-colour: #f2f2f4;
+    --text-colour: #4f2ca3;
+    --active-colour: #ef4b57;
+    --hover-colour: #c2185b;
+    --border-colour: #2b2b2b;
+    --soft-border: #8e8e98;
+    --grad-1: #cf673f;
+    --grad-2: #d84f8d;
+    --grad-3: #5d54f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: white;
+    color: var(--text-colour);
+}
+
+.frame {
+    min-height: 100vh;
+    margin: 20px;
+    border: 2px solid var(--border-colour);
+    background: var(--bg-colour);
+}
+
+.topbar {
+    background: var(--header-colour);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 30px;
+}
+
+.logo-area img {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+.gradient-line {
+    height: 3px;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 22px;
+    padding: 18px;
+}
+
+.sidebar {
+    background: var(--panel-colour);
+    border: 1.5px solid var(--soft-border);
+    border-radius: 22px;
+    padding: 28px 22px;
+    min-height: 760px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--text-colour);
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.sidebar a:hover {
+    color: var(--hover-colour);
+}
+
+.sidebar a.active {
+    color: var(--active-colour);
+}
+
+.content {
+    background: var(--panel-colour);
+    border: 1.5px solid var(--soft-border);
+    border-radius: 22px;
+    padding: 22px;
+}
+
+/* Utility */
+
+.hidden {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .frame {
+        margin: 10px;
+    }
+
+    .content,
+    .sidebar {
+        border-radius: 18px;
+    }
+
+    .logo-area img {
+        width: 145px;
+    }
+}

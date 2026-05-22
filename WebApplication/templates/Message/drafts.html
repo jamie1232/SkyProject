@@ -1,0 +1,44 @@
+<!--AUTHOR:Musa Syfullah Hamzah-->
+
+
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}Drafts - Sky Engineering{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Message/messages.css' %} ?v=99">
+{% endblock %}
+
+{% block content %}
+<section class="message-card">
+    <h1>Drafts</h1>
+
+    <div class="message-nav">
+        <a href="{% url 'messaging:compose' %}">New Message</a>
+        <a href="{% url 'messaging:inbox' %}">Inbox</a>
+        <a href="{% url 'messaging:sent' %}">Sent</a>
+    </div>
+
+    {% for message in messages %}
+        <div class="message-item">
+            <a href="{% url 'messaging:edit_draft' message.pk %}">
+                {{ message.subject|default:"No subject" }}
+            </a>
+
+            <p><strong>To:</strong> {{ message.recipient.username|default:"Not selected" }}</p>
+            <p><strong>Last updated:</strong> {{ message.updated_at|date:"d/m/Y H:i" }}</p>
+            <p>{{ message.body|truncatechars:80 }}</p>
+
+            <a class="secondary-btn" href="{% url 'messaging:edit_draft' message.pk %}">Edit Draft</a>
+
+            <form method="post" action="{% url 'messaging:delete_draft' message.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="danger-btn">Delete Draft</button>
+            </form>
+        </div>
+    {% empty %}
+        <p class="empty-message">No drafts saved.</p>
+    {% endfor %}
+</section>
+{% endblock %}

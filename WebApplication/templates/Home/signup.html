@@ -1,0 +1,51 @@
+<!--AUTHOR:Jack Connolly, Jamie Buttigieg-->
+
+{% extends "base1.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css//Home/signup.css' %}">
+{% endblock %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<!-- Signup form container -->
+<div class="input-form">
+    <h2>Sign Up</h2>
+    <!-- Display form errors if any -->
+    {% if form.errors %}
+        <p class="invalid">Please correct the errors below.</p>
+    {% endif %}
+    <!-- Signup form -->
+    <form method="POST">
+        {% csrf_token %}
+        <!-- Username input -->
+        <div class="input">
+            <label><p></p></label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div class="invalid">{{ form.username.errors }}</div>
+            {% endif %}
+        </div>
+        <!-- Password input -->
+        <div class="input">
+            <label><p></p></label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <div class="invalid">{{ form.password1.errors }}</div>
+            {% endif %}
+        </div>
+        <!-- Confirm password input -->
+        <div class="input">
+            <label><p></p></label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <div class="invalid">{{ form.password2.errors }}</div>
+            {% endif %}
+        </div>
+        <!-- Submit button -->
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <!-- Link to login page -->
+    <p>Already Have an account? <a href="{% url 'login' %}">Login Here</a></p>
+</div>
+{% endblock %}

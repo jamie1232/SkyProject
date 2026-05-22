@@ -1,0 +1,66 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}Organisation - Sky Engineering{% endblock %}
+
+{% block content %}
+<section class="form-card" style="padding: 2rem;">
+  <h1>Organisation Overview</h1>
+  <p>How Sky's engineering teams are structured and how they depend on each other.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; text-align: center; background: #fff;">
+      <h2 style="margin: 0; font-size: 2rem;">{{ departments|length }}</h2>
+      <p style="margin: 0; color: #666;">Departments</p>
+    </div>
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; text-align: center; background: #fff;">
+      <h2 style="margin: 0; font-size: 2rem;">{{ all_dependencies|length }}</h2>
+      <p style="margin: 0; color: #666;">Team Dependencies</p>
+    </div>
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; text-align: center; background: #fff;">
+      <h2 style="margin: 0; font-size: 2rem;">
+        <a href="{% url 'departments' %}" style="text-decoration: none;">View all &rarr;</a>
+      </h2>
+      <p style="margin: 0; color: #666;">Browse departments</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 2rem;">Departments</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+    {% for d in departments %}
+      <article style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff;">
+        <h3 style="margin-top: 0;">
+          <a href="{% url 'department_detail' pk=d.department_id %}">{{ d.department_name }}</a>
+        </h3>
+        <p style="margin: 0; color: #666;"><strong>Head:</strong> {{ d.get_head_name|default:"Not assigned" }}</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <h2 style="margin-top: 2rem;">Team Dependencies</h2>
+  <p style="color: #666;">Each row shows a team and what it depends on.</p>
+
+  {% if all_dependencies %}
+  <div style="max-height: 500px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+        <thead style="position: sticky; top: 0; z-index: 10;">
+          <tr>
+            <th style="position: sticky; top: 0; z-index: 10; background: #f8f8f8; text-align: left; padding: 0.75rem; border-bottom: 2px solid #ddd; border-top: none;">Team</th>
+            <th style="position: sticky; top: 0; z-index: 10; background: #f8f8f8; text-align: left; padding: 0.75rem; border-bottom: 2px solid #ddd; border-top: none;">Depends On</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for team_name, dept_id, dependency_type in all_dependencies %}
+            <tr style="border-bottom: 1px solid #eee;">
+              <td style="padding: 0.75rem;"><strong>{{ team_name }}</strong></td>
+              <td style="padding: 0.75rem;">{{ dependency_type }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color: #666;">No team dependencies recorded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

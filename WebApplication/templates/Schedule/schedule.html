@@ -1,0 +1,197 @@
+<!--AUTHOR:Jamie Buttigieg, Jack Connolly-->
+{% extends "base2.html" %}  <!-- Extends the base template base2.html -->
+
+{% load static %}  <!-- Loads the static files tag -->
+
+{% block content %}  <!-- Defines the content block -->
+<link rel="stylesheet" href="{% static 'css/Schedule/schedule.css' %}">  <!-- Links to the static CSS file -->
+
+<!-- Form section for scheduling meetings -->
+<section class="form-card">
+  <h1>Schedule Meeting</h1>
+  <p class="subtitle">Create one-time or recurring team meetings.</p>
+
+  {% if messages %}  <!-- Checks if there are messages to display -->
+    {% for message in messages %}  <!-- Loops through each message -->
+      <div class="form-message success">{{ message }}</div>  <!-- Displays the message -->
+    {% endfor %}
+  {% endif %} 
+
+  <form method="post">  <!-- Form for scheduling meetings -->
+    {% csrf_token %}  <!-- Includes CSRF token for security -->
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="{{ form.team.id_for_label }}">Team</label> <!-- Add label for accessibility -->
+        {{ form.team }}  <!-- Renders the team form field -->
+        <small class="error">{{ form.team.errors|striptags }}</small>  <!-- Displays errors for team field -->
+      </div>
+
+      <div class="field">
+        <label for="{{ form.platform.id_for_label }}">Platform</label>
+        {{ form.platform }}  <!-- Renders the platform form field -->
+        <small class="error">{{ form.platform.errors|striptags }}</small>  <!-- Displays errors for platform field -->
+      </div>
+
+      <div class="field">
+        <label for="{{ form.date.id_for_label }}">Date</label>
+        {{ form.date }}  <!-- Renders the date form field -->
+        <small class="error">{{ form.date.errors|striptags }}</small>  <!-- Displays errors for date field -->
+      </div>
+
+      <div class="field">
+        <label for="{{ form.time.id_for_label }}">Time</label>
+        {{ form.time }}  <!-- Renders the time form field -->
+        <small class="error">{{ form.time.errors|striptags }}</small>  <!-- Displays errors for time field -->
+      </div>
+
+      <div class="field full">
+        <label for="{{ form.message.id_for_label }}">Message</label>
+        {{ form.message }}  <!-- Renders the message form field -->
+        <div class="counter"><span id="charCount">0</span> / 500</div>
+        <small class="error">{{ form.message.errors|striptags }}</small>  <!-- Displays errors for message field -->
+      </div>
+
+      <div class="field">
+        <label for="{{ form.recurrence.id_for_label }}">Recurrence</label>
+        {{ form.recurrence }}  <!-- Renders the recurrence form field -->
+      </div>
+
+      <div class="field">
+        <label for="{{ form.end_condition.id_for_label }}">End Condition</label>
+        {{ form.end_condition }}  <!-- Renders the end_condition form field -->
+      </div>
+
+      <div class="field" id="occurrencesField">
+        <label for="{{ form.occurrences.id_for_label }}">Occurrences</label>
+        {{ form.occurrences }}  <!-- Renders the occurrences form field -->
+        <small class="error">{{ form.occurrences.errors|striptags }}</small>  <!-- Displays errors for occurrences field -->
+      </div>
+
+      <div class="field" id="endDateField">
+        <label for="{{ form.recurrence_end_date.id_for_label }}">End Date</label>
+        {{ form.recurrence_end_date }}  <!-- Renders the recurrence_end_date form field -->
+        <small class="error">{{ form.recurrence_end_date.errors|striptags }}</small>  <!-- Displays errors for recurrence_end_date field -->
+      </div>
+
+    </div>
+
+    {% if form.non_field_errors %}  <!-- Checks for non-field errors -->
+      <div class="form-message error">{{ form.non_field_errors|striptags }}</div>  <!-- Displays non-field errors -->
+    {% endif %}
+
+    <div class="form-actions">
+      <button type="submit" class="primary-btn">Schedule Meeting</button>
+      <button type="button" class="secondary-btn" id="clearBtn">Clear</button>
+    </div>
+  </form>
+</section>
+
+<!-- Section displaying upcoming scheduled meetings -->
+<section class="schedule-list-card">
+  <h2>Upcoming Schedules</h2>
+
+  {% for meeting in upcoming_meetings %}  <!-- Loops through upcoming meetings -->
+    <div class="meeting-row">
+      <div>
+        <strong>{{ meeting.team }}</strong>  <!-- Displays meeting team -->
+        <p>{{ meeting.date }} · {{ meeting.time }} · {{ meeting.platform }}</p>  <!-- Displays meeting details -->
+        <span>{{ meeting.message }}</span>  <!-- Displays meeting message -->
+      </div>
+      <div class="tag">{{ meeting.get_recurrence_display|default:"None" }}</div>  <!-- Displays recurrence or 'None' -->
+    </div>
+  {% empty %}  <!-- If no upcoming meetings -->
+    <div class="meeting-row">
+      <div>
+        <strong>No upcoming meetings</strong>
+        <p>Create one using the form above.</p>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<script>
+  // Elements for message character counter
+  const messageField = document.getElementById('id_message');
+  const charCount = document.getElementById('charCount');
+  const MAX_CHARS = 500;
+
+  // Function to update the character counter display
+  function updateCounter() {
+    if (!messageField || !charCount) return;
+    const len = messageField.value.length;
+    charCount.textContent = len;
+    if (len >= MAX_CHARS) {
+      charCount.style.color = '#d62839';
+      messageField.value = messageField.value.substring(0, MAX_CHARS);
+      charCount.textContent = MAX_CHARS;
+    } else if (len >= MAX_CHARS * 0.9) {
+      charCount.style.color = '#e07b00';
+    } else {
+      charCount.style.color = '#6e5aae';
+    }
+  }
+
+  // Elements for conditional field visibility
+  const endConditionField = document.getElementById('id_end_condition');
+  const occurrencesField = document.getElementById('occurrencesField');
+  const endDateField = document.getElementById('endDateField');
+
+  // Function to show/hide fields based on end condition selection
+  function updateFieldVisibility() {
+    if (!endConditionField || !occurrencesField || !endDateField) return;
+    const val = endConditionField.value;
+    if (val === 'never' || val === 'none' || val === '') {
+      occurrencesField.style.display = 'none';
+      endDateField.style.display = 'none';
+    } else if (val === 'occurrences') {
+      occurrencesField.style.display = 'flex';
+      endDateField.style.display = 'none';
+    } else if (val === 'end_date') {
+      occurrencesField.style.display = 'none';
+      endDateField.style.display = 'flex';
+    }
+  }
+
+  // Event listeners
+  if (messageField) messageField.addEventListener('input', updateCounter);
+  updateCounter();
+
+  if (endConditionField) endConditionField.addEventListener('change', updateFieldVisibility);
+  updateFieldVisibility();
+
+  // Clear button functionality
+  const clearBtn = document.getElementById('clearBtn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      const team = document.getElementById('id_team');
+      const platform = document.getElementById('id_platform');
+      const recurrence = document.getElementById('id_recurrence');
+      const endcondition = document.getElementById('id_end_condition');
+      const date = document.getElementById('id_date');
+      const time = document.getElementById('id_time');
+      const message = document.getElementById('id_message');
+      const occurrences = document.getElementById('id_occurrences');
+      const recurrenceenddate = document.getElementById('id_recurrence_end_date');
+
+      if (team) team.selectedIndex = 0;
+      if (platform) platform.selectedIndex = 0;
+      if (recurrence) recurrence.selectedIndex = 0;
+      if (endcondition) endcondition.selectedIndex = 0;
+      if (date) date.value = '';
+      if (time) time.value = '';
+      if (message) message.value = '';
+      if (occurrences) occurrences.value = '';
+      if (recurrenceenddate) recurrenceenddate.value = '';
+
+      document.querySelectorAll('.error').forEach(function (el) {
+        el.textContent = '';
+      });
+
+      updateCounter();
+      updateFieldVisibility();
+    });
+  }
+</script>
+
+{% endblock %}  <!-- Ends the content block -->

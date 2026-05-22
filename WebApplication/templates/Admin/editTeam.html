@@ -1,0 +1,184 @@
+<!--AUTHOR:Jack Connolly-->
+
+{% extends "base2.html" %} <!-- extending from base2 template-->
+{% load static %} <!-- loading static folder -->
+{% block extra_css %} <!-- loading extra css elements-->
+<link rel="stylesheet" href="{% static 'css/Admin/addTeams.css' %}">
+{% endblock %}
+{% block title %}Edit Team{% endblock %} <!-- setting title of page -->
+{% block content %} <!-- content to be inserted into templates block content section -->
+    <section class="form-card"> <!--main container to align with .css -->
+        <h1>Edit Team</h1> <!-- header -->
+        <p class="subtitle">Update Details for Existing Teams</p> <!-- subtitle for header -->
+        {% if messages %} <!-- check if there are django messages stored -->
+            {% for message in messages %} <!-- display all messages stored-->
+                <div class="messages-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post"> <!-- when submitting send a POST request-->
+            {% csrf_token %} <!-- security measure to prevent XSS -->
+            <div class="form-grid"> <!-- container for the form -->
+                <div class="field"> <!-- input field -->
+                    <label for="teamName">Team Name</label>
+                    <input type="text" name="teamName" id="teamName" value="{{ team.teamName }}" required> <!-- make team name field be prefilled with team name from team-->
+                    <small class="error">{{ form.teamName.errors|striptags }}</small>
+                </div>
+                
+                <div class="field">
+                    <label for="department">Department</label>
+                    <select name="department" id="department" required>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}" {% if dept.id == team.departmentID %}selected{% endif %}> <!-- prefill department field with teams department -->
+                                {{ dept.name }} <!-- get department names -->
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <small class="error">{{ form.department.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="manager">Manager</label>
+                    <select name="manager" id="manager" required>
+                        <option value="" disabled>Select a Manager</option>
+                        {% for eng in engineers %}
+                            <option value="{{ eng.userID }}" 
+                                {% if eng.userID|slugify == team.managerID|slugify %}selected{% endif %}> <!-- prefill manager with the teams manager name -->
+                                {{ eng.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="contactEmail">Contact Email</label>
+                    <input type="email" name="contactEmail" id="contactEmail" value="{{ team.contactEmail }}" placeholder="e.g. team@company.co.uk" title="Please enter a valid email address."> <!-- prefill with teams contact email-->
+                    {% if form.contactEmail.errors %}
+                        <small class="error">{{ form.contactEmail.errors|striptags }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="project">Project URL</label>
+                    <select name="project" id="project" required>
+                        <option value="None" {% if not currentProjectID %}selected{% endif %}>None</option>
+                        {% for repo in repositories %}
+                            <option value="{{ repo.id }}" {% if repo.id == currentProjectID %}selected{% endif %}> <!--prefill project URL with teams project URL -->
+                                {{ repo.url }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <small class="error">{{ form.project.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="teamStatus">Team Status</label>
+                    <select name="teamStatus" id="teamStatus" required>
+                        <option value="Active" {% if team.teamStatus == "Active" %}selected{% endif %}>Active</option>
+                        <option value="Inactive" {% if team.teamStatus == "Inactive" %}selected{% endif %}>Inactive</option><!--prefill the status field with the teams status-->
+                        <option value="Disbanded">Disbanded</option>
+                    </select>
+                    <small class="error">{{ form.teamStatus.errors|striptags }}</small>
+                </div>
+
+                <div class="field">
+                    <label for="teamDescription">Description</label>
+                    <textarea name="teamDescription" id="teamDescription" placeholder="Enter Team Description..." maxlength="500" oninput="updateCounter(this)">{{ team.teamDescription }}</textarea>
+                    <div class="counter"><span id="char-count">0</span>/500 characters</div> <!-- prefill the description area with the teams description -->
+                    <small class="error">{{ form.teamDescription.errors|striptags }}</small>
+                </div>
+
+                <div class="field full-width">
+                    <label for="engineer-select">Add Team Members</label>
+                    <div class="member-picker">
+                        <select id="engineer-select">
+                            <option value="" disabled selected>Choose an engineer...</option>
+                            {% for eng in engineers %}
+                                <option value="{{ eng.id }}" data-name="{{ eng.name }}">{{ eng.name }}</option> <!-- dropdown menu to add more members -->
+                            {% endfor %}
+                        </select>
+                        <button type="button" id="add-member-button" class="add-member-button">Add</button>
+                    </div>
+                    <div id="selected-members-list" class="member-tags-container"></div>
+                    <div id="hidden-container"></div>
+                    <div class="field full-width">
+                    <div id="member-error" class="error-text">
+                        A team must have at least 5 members.
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">Edit Team</button>
+        </form>
+    </section>
+    <script>
+    function updateCounter(textarea) {
+        const count = textarea.value.length;
+        document.getElementById("char-count").innerText = count;
+    }
+
+    const select = document.getElementById("engineer-select");
+    const button = document.getElementById("add-member-button");
+    const list = document.getElementById("selected-members-list");
+    const hiddenInputsContainer = document.getElementById("hidden-container"); //get elements from html
+    const memberError = document.getElementById("member-error");
+    const form = document.querySelector("form");
+    const addedMembers = new Set();
+    
+    function addMemberToUI(id, name) {
+    const stringId = String(id);
+    if (stringId && !addedMembers.has(stringId)) {
+        addedMembers.add(stringId);
+        
+        if (addedMembers.size >= 5) {
+            memberError.style.display = "none";
+        }
+
+        // 1. Create the visual tag
+        const tag = document.createElement("div");
+        tag.className = "newMember";
+        // FIXED: Use single quotes for the stringId inside the onclick attribute
+        tag.innerHTML = `<span>${name}</span><button type="button" onclick="removeMember('${stringId}', this)">&times;</button>`;
+        list.appendChild(tag);
+
+        // 2. Create the hidden input
+        const hiddenInput = document.createElement("input"); // CHANGED name from hiddenContainer to hiddenInput
+        hiddenInput.type = "hidden";
+        hiddenInput.name = "members";
+        hiddenInput.value = stringId;
+        hiddenInput.id = `input-${stringId}`;
+        document.getElementById("hidden-container").appendChild(hiddenInput);
+
+        select.value = "";
+    }
+}
+    button.addEventListener("click", () => { //
+        const id = select.value;
+        const name = select.options[select.selectedIndex].getAttribute("data-name"); //run add member function when add button clicked
+        if (id) {
+            addMemberToUI(id, name);
+        }
+    });
+    function removeMember(id, buttonElement) { //remove member when X button is pressed
+        const memberId = String(id);
+        const input = document.getElementById(`input-${memberId}`);
+        addedMembers.delete(memberId);
+        buttonElement.parentElement.remove();
+        if (input) input.remove();
+    }
+
+    form.addEventListener("submit", (event) => { //check that team is valid when trying to submit
+        const status = document.getElementById("teamStatus").value;
+        if (addedMembers.size < 5 && status != "Disbanded") {
+            event.preventDefault();
+            memberError.style.display = "block";
+            memberError.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateCounter(document.getElementById("teamDescription")); //load char count for team description when loading team details
+        {% for mem in currentMembers %}
+            addMemberToUI("{{ mem.id }}", "{{ mem.name }}"); //function to load all the current members of a team into the members div
+        {% endfor %}
+    });
+</script>
+{%endblock%}

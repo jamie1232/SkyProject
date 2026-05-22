@@ -1,0 +1,46 @@
+<!--AUTHOR:Jack Connolly-->
+
+{% extends "base2.html" %} <!-- extending from base2 template-->
+{% load static %} <!-- loading static folder -->
+{% block extra_css %} <!-- loading extra css elements-->
+<link rel="stylesheet" href="{% static 'css/Admin/teamsManagement.css' %}">
+{% endblock %}
+{% block title %}Teams Management{% endblock %} <!-- setting title of page -->
+{% block content %} <!-- content to be inserted into templates block content section -->
+<section class="main-body"> <!--main container to align with .css -->
+    <h1>Teams Management</h1> <!-- header -->
+    {% if messages %} <!-- check if there are django messages stored -->
+        {% for message in messages %} <!-- display all messages stored-->
+            <div class="messages-{{ message.tags }}">{{ message }}</div> <!-- display the message -->
+        {% endfor %}
+    {% endif %}
+    <div class ="teams-table">
+        <table> <!-- create table to display team details-->
+            <thead>
+                <th>Team Name</th>
+                <th>Team Manager</th>
+                <th>Team Department</th>
+                <th>Team Repository</th>
+                <th>Team Status</th>
+                <th>Edit Team</th>
+            </thead>
+            <tbody>
+                {% for team in teams %} <!-- for each team in the list teams passed to teamsmanagement.html-->
+                <tr>
+                    <td>{{ team.teamName }}</td>
+                    <td>{{ team.get_manager }}</td>
+                    <td>{{ team.get_department }}</td>
+                    <td>{{ team.get_project }}</td>
+                    <td style="padding-left: 40px;">{{ team.status }}</td> <!--style used to put status in the middle-->
+                    <td><a href="{% url 'edit_team' team.teamID %}">Edit Team</a></td> <!-- when pressed redirect to editTeam.html and pass the teamID for the team to be edited -->
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="no-results">No Teams Found.</td> <!-- in case of no teams being displayed then show No teams found-->
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{%endblock%}

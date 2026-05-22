@@ -1,0 +1,288 @@
+/* # AUTHOR:Jamie Buttigieg */
+:root {
+    /* Gradient colors */
+    --grad-1: #cf673f; /* Primary gradient start (orange) */
+    --grad-2: #d84f8d; /* Secondary gradient middle (pink) */
+    --grad-3: #5d54f5; /* Tertiary gradient end (purple) */
+    /* Error and success colors */
+    --error-colour: #d62839; /* Red for error states */
+    --success-colour: #2f8f5b; /* Green for success states */
+    /* Input background and border colors */
+    --input-bg: #fafafc; /* Light background for inputs */
+    --input-border: #b9b9c2; /* Light border for inputs */
+    /* Text and panel colors */
+    --text-colour: #4f2ca3; /* Dark purple for text */
+    --panel-colour: #f6f6f8; /* Light gray for panels */
+}
+
+/* ── Form and list cards ── */
+.form-card,
+.schedule-list-card {
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(var(--panel-colour), var(--panel-colour)) padding-box,
+        linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)) border-box; /* Gradient border technique using padding-box and border-box */
+    padding: 24px;
+}
+
+.form-card {
+    margin-bottom: 24px; /* Spacing below form card */
+}
+
+.form-card h1,
+.schedule-list-card h2 {
+    font-size: 34px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Gradient text effect for headings */
+}
+
+.subtitle {
+    color: var(--text-colour);
+    opacity: 0.8;
+    margin-bottom: 24px;
+    font-size: 15px; /* Subtitle styling with reduced opacity */
+}
+
+/* ── Form grid ── */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two-column layout for form fields */
+    gap: 20px 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column; /* Vertical layout for field elements */
+}
+
+.field.full {
+    grid-column: 1 / -1; /* Spans full width of grid */
+}
+
+.field label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-colour); /* Label styling */
+}
+
+/* ── Inputs ── */
+.field input,
+.field select,
+.field textarea,
+.form-input {
+    width: 100%;
+    border: 1.5px solid var(--input-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 15px;
+    background: var(--input-bg);
+    color: var(--text-colour);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; /* Smooth transitions for interactions */
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+.form-input::placeholder {
+    color: #8b82b2; /* Placeholder text color */
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.form-input:focus {
+    border-color: var(--grad-2);
+    box-shadow: 0 0 0 3px rgba(216, 79, 141, 0.12); /* Focus ring with gradient color */
+    background: white;
+}
+
+.field textarea {
+    resize: vertical; /* Allow vertical resizing */
+    min-height: 110px;
+}
+
+.field select,
+select.form-input {
+    appearance: auto;
+    cursor: pointer;
+    min-height: 52px; /* Minimum height for selects */
+}
+
+.field input[type="date"],
+.field input[type="time"] {
+    min-height: 52px; /* Consistent height for date/time inputs */
+}
+
+/* ── Counter, errors, messages ── */
+.counter {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6e5aae;
+    text-align: right; /* Character counter styling */
+}
+
+.error {
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--error-colour); /* Error message styling */
+}
+
+.input-error {
+    border-color: var(--error-colour) !important;
+    background: #fff4f4 !important; /* Error state for inputs */
+}
+
+.form-message {
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 600; /* Base styling for form messages */
+}
+
+.form-message.success {
+    color: var(--success-colour); /* Success message color */
+}
+
+.form-message.error {
+    color: var(--error-colour); /* Error message color */
+}
+
+/* ── Buttons ── */
+.form-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 26px;
+    flex-wrap: wrap; /* Button container with flex layout */
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 999px; /* Fully rounded buttons */
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease; /* Hover transitions */
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)); /* Gradient background for primary button */
+}
+
+.secondary-btn {
+    color: var(--text-colour);
+    background: #e6e6eb;
+    border: 1px solid #c9c9d3; /* Secondary button styling */
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-1px); /* Lift effect on hover */
+    opacity: 0.95;
+}
+
+/* ── Upcoming meetings list ── */
+.schedule-list-card h2 {
+    margin-bottom: 20px; /* Margin for schedule list heading */
+}
+
+.meeting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    border: 1.5px dashed #8c8c94; /* Dashed border for meeting rows */
+    border-radius: 28px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    background: #fcfcfd; /* Light background for rows */
+}
+
+.meeting-row strong {
+    display: block;
+    font-size: 17px;
+    color: var(--text-colour);
+    margin-bottom: 4px; /* Meeting title styling */
+}
+
+.meeting-row p {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #6d5aa8; /* Meeting date/time styling */
+}
+
+.meeting-row span {
+    display: block;
+    font-size: 14px;
+    color: #7967b4;
+    max-width: 700px;
+    word-break: break-word; /* Meeting description with word wrapping */
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-colour);
+    background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)) border-box; /* Gradient border for tags */
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.hidden {
+    display: none; /* Utility class to hide elements */
+}
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+    .form-grid {
+        grid-template-columns: 1fr; /* Single column on tablets */
+    }
+
+    .field.full {
+        grid-column: auto; /* Reset grid column */
+    }
+}
+
+@media (max-width: 640px) {
+    .form-card,
+    .schedule-list-card {
+        border-radius: 18px; /* Smaller border radius on mobile */
+    }
+
+    .form-card h1,
+    .schedule-list-card h2 {
+        font-size: 28px; /* Smaller heading size on mobile */
+    }
+
+    .meeting-row {
+        flex-direction: column; /* Stack meeting details vertically */
+        align-items: flex-start;
+    }
+
+    .form-actions {
+        flex-direction: column; /* Stack buttons vertically */
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%; /* Full width buttons on mobile */
+    }
+}

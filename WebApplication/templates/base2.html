@@ -1,0 +1,65 @@
+<!--AUTHOR:Jamie Buttigieg, Jack Connolly-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta tags and title -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Schedule - Sky Engineering{% endblock %}</title>
+  <!-- Favicon and stylesheets -->
+  <link rel="icon" type="image/x-icon" href="{% static 'Images/skyFavicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/template/template.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="frame">
+    <!-- Top header with logo -->
+    <header class="topbar">
+      <div class="logo-area">
+        <img src="{% static 'Images/skyENG.png' %}" alt="Sky Engineering logo">
+      </div>
+    </header>
+    <!-- Gradient line separator -->
+    <div class="gradient-line"></div>
+    <div class="dashboard-layout">
+      <!-- Sidebar navigation -->
+      <aside class="sidebar">
+        <nav>
+          <!-- User greeting -->
+          <h2>{{ user.username }}</h2>
+          <!-- Navigation links -->
+          <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+          <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_edit' or request.resolver_match.url_name == 'password_change' %}active{% endif %}">Profile</a>
+          <a href="{% url 'teams' %}" class="{% if request.resolver_match.url_name == 'teams' %}active{% endif %}">Teams</a>
+          {% if user.is_superuser or user.is_staff %}
+            <!-- Admin/staff only links -->
+            <a href="{% url 'add_teams' %}" class="{% if request.resolver_match.url_name == 'add_teams' %}active{% endif %}">Add Teams</a>
+            <a href="{% url 'teams_management' %}" class="{% if request.resolver_match.url_name == 'teams_management' or request.resolver_match.url_name == 'edit_team' %}active{% endif %}">Teams Management</a>
+          {% endif %}
+          {% if user.is_superuser%}
+            <!-- Superuser only link -->
+            <a href="{% url 'user_permissions' %}" class="{% if request.resolver_match.url_name == 'user_permissions' %}active{% endif %}">User Permissions</a>
+          {% endif %}
+          <!-- General links -->
+          <a href="{% url 'departments' %}" class="{% if request.resolver_match.url_name == 'departments' or request.resolver_match.url_name == 'department_detail' %}active{% endif %}">Departments</a>
+          <a href="{% url 'organisation' %}" class="{% if request.resolver_match.url_name == 'organisation' %}active{% endif %}">Organisation</a>
+          <a href="{% url 'messaging:inbox' %}" class="{% if request.resolver_match.app_name == 'messaging' %}active{% endif %}">Messages
+            {% if unreadMessages > 0 %} <span class="notification">{{ unreadMessages }}</span>{% endif %}</a>
+          <a href="{% url 'schedule' %}" class="{% if request.resolver_match.url_name == 'schedule' %}active{% endif %}">Schedule</a>
+          <a href="{% url 'reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">Reports</a>
+          <a href="{% url 'datavisualisation' %}" class="{% if request.resolver_match.url_name == 'datavisualisation' %}active{% endif %}">Data Visualisation</a>
+          <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+      </aside>
+      <!-- Main content area -->
+      <main class="content">
+        <!-- EMPTY CONTENT AREA ON PURPOSE -->
+        {% block content %}
+        {% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

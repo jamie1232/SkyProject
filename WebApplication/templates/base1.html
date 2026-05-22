@@ -1,0 +1,150 @@
+<!--AUTHOR:Jamie Buttigieg, Jack Connolly-->
+
+{% load static %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="{% static 'Images/skyFavicon.svg' %}">
+  <title>{% block title %}Sky Template{% endblock %}</title>
+
+  <!-- Google font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_css %}{% endblock %}
+  <style>
+    /* Main colours used in the page using CSS variables */
+    :root {
+      --bg-colour: #ececef;
+      --header-colour: #f2f2f4;
+      --text-colour: #4f2ca3;
+      --hover-colour: #c2185b;
+      --border-colour: #000;
+    }
+
+    /* Reset default spacing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    /* Global styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: var(--text-colour); /*<<< NOTE:I Use the main text colour variable...
+      im stating this for any confusion 
+      this uses the variable --text-colour inside the :root area of CSS*/
+    }
+
+    /* Outer page frame */
+    .frame {
+      min-height: 100vh;
+      border: 2px solid var(--border-colour);
+      background: var(--bg-colour);
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: var(--header-colour);
+    }
+
+    /* Logo image */
+    .logo-area img {
+      height: 40px;
+      display: block;
+    }
+
+    /* Navigation links */
+    .nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    /* Navigation link styles */
+    .nav a {
+      text-decoration: none;
+      color: var(--text-colour);
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    /* Hover effect */
+    .nav a:hover {
+      color: var(--hover-colour);
+    }
+
+    /* Thin coloured line under header */
+    .gradient-line {
+      height: 3px;
+      background: linear-gradient(to right, #cf673f, #b04d73, #5d54f5);
+    }
+
+    /* Empty content area */
+    .hero-space {
+      min-height: calc(100vh - 87px);
+      background: var(--bg-colour);
+    }
+
+    /* Simple mobile layout */
+    @media (max-width: 768px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .nav {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .logo-area img {
+        height: 34px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="frame">
+    <!-- Header section -->
+    <header class="topbar">
+      
+      <!-- Logo -->
+      <div class="logo-area">
+        {% load static %} <img src="{% static 'Images/skyLogo.png' %}" alt="Sky logo">
+      </div>
+
+      <!-- Navigation menu -->
+      <nav class="nav">
+        <a href="{% url 'home_index' %}">Home</a>
+        <a href="{% url 'help' %}">Help</a>
+        <a href="{% url 'contact' %}">Contact Support</a> 
+        <a href="{% url 'signup' %}">Sign Up</a>
+        <a href="{% url 'login' %}">Sign In</a>
+      </nav>
+    </header>
+
+    <!-- Coloured line below navbar -->
+    <div class="gradient-line"></div>
+
+    <!-- Main page content -->
+    <main class="hero-space">
+      {% block content %}
+      {% endblock %}
+    </main>
+  </div>
+
+</body>
+</html>

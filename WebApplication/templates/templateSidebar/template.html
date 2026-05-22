@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule - Sky Engineering</title>
+  <link rel="stylesheet" href="{% static 'css/template/template.css' %}">
+</head>
+
+<body>
+  <div class="frame">
+    <header class="topbar">
+      <div class="logo-area">
+        <img src="{% static 'Images/skyENG.png' %}" alt="Sky Engineering logo">
+      </div>
+    </header>
+
+    <div class="gradient-line"></div>
+
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <nav>
+          <a href="#">Dashboard</a>
+          <a href="#">Teams</a>
+          <a href="#">Departments</a>
+          <a href="#">Organisation</a>
+          <a href="#">Messages</a>
+          <a class="active" href="{% url 'schedule' %}">Schedule</a>
+          <a href="#">Reports</a>
+          <a href="#">Profile</a>
+          <a href="#">Logout</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <!-- EMPTY CONTENT AREA ON PURPOSE -->
+      </main>
+    </div>
+  </div>
+</body>
+</html>

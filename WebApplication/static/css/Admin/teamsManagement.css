@@ -1,0 +1,113 @@
+/* AUTHOR:Jack Connolly */
+
+.main-body {
+    padding: 30px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(var(--panel-colour), var(--panel-colour)) padding-box,
+        linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)) border-box;
+    padding: 24px;
+}
+
+.main-body h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+    background: linear-gradient(to right, #cf673f, #d84f8d, #5d54f5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.teams-table {
+    max-height: 800px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    table-layout: fixed;
+}
+
+thead {
+    background: linear-gradient(to right, #920fa3, #e336b5);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+th {
+    padding: 18px 15px;
+    text-align: left;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 0.95rem;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+tbody tr:hover {
+    background-color: #fcfaff;
+    transition: background 0.2s ease;
+}
+
+td a {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #4f2ca3;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    width: 60%;
+    text-align: center;
+}
+
+td a:hover {
+    background-color: #5d54f5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(93, 84, 245, 0.2);
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+}
+
+.messages-success {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--success-colour, #28a745) !important;
+}
+
+.messages-error {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--error-colour, #dc3545) !important;
+}

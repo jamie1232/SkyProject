@@ -1,0 +1,132 @@
+/* <!--AUTHOR:Musa Syfullah Hamzah , Jamie Buttigieg--> */
+
+/* Remove content box styling so card border shows through */
+/* Remove content background so card border shows through */
+.content {
+    background: #ececef !important;
+    border: 1.5px solid #8e8e98 !important;
+}
+
+/* Message card gradient border */
+.message-card,
+.compose-card {
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(#f6f6f8, #f6f6f8) padding-box,
+        linear-gradient(to right, #cf673f, #d84f8d, #5d54f5) border-box;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.message-card h1,
+.compose-card h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    background: linear-gradient(to right, #cf673f, #d84f8d, #5d54f5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.message-nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0 24px;
+}
+
+.message-nav a {
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(to right, #cf673f, #d84f8d, #5d54f5);
+}
+
+.message-item {
+    background: #fcfcfd;
+    border: 1.5px dashed #8c8c94;
+    border-radius: 22px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+}
+
+.message-item a {
+    color: #4f2ca3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.message-item p {
+    margin-top: 8px;
+    color: #6d5aa8;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-row label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    border: 1.5px solid #b9b9c2;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 15px;
+    background: #fafafc;
+    color: #4f2ca3;
+}
+
+.form-row textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(to right, #cf673f, #d84f8d, #5d54f5);
+}
+
+.secondary-btn {
+    color: #4f2ca3;
+    background: #e6e6eb;
+    border: 1px solid #c9c9d3;
+}
+
+.danger-btn {
+    color: white;
+    background: #d62839;
+}
+
+.empty-message {
+    background: #fcfcfd;
+    border-radius: 18px;
+    padding: 18px;
+    color: #6d5aa8;
+}

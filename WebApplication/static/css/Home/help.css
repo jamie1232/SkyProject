@@ -1,0 +1,150 @@
+/* # AUTHOR:Jamie Buttigieg */
+/* ── Help two-column layout ── */
+/* Layout for help page */
+.help-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 87px);
+}
+
+/* Sidebar styling */
+.help-sidebar {
+    background: white;
+    border-right: 1.5px solid #d4d4dc;
+    padding: 28px 18px;
+}
+
+/* Section in sidebar */
+.help-section {
+    margin-bottom: 30px;
+}
+
+/* Heading in section */
+.help-section h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+/* List in sidebar */
+.help-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Link in sidebar */
+.help-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text-colour);
+    font-size: 17px;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Hover state for link */
+.help-link:hover {
+    color: var(--hover-colour);
+}
+
+/* Active link */
+.help-link.active {
+    font-weight: 700;
+    color: var(--text-colour);
+}
+
+/* ── Right content panel ── */
+/* Content panel */
+.help-content {
+    background: white;
+    padding: 36px 50px;
+}
+
+/* Article container */
+.help-article {
+    display: none;
+}
+
+/* Active article */
+.help-article.active-article {
+    display: block;
+}
+
+/* Article title */
+.help-article h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 14px;
+}
+
+/* Separator */
+.help-article hr {
+    border: none;
+    border-top: 1.5px solid #e0e0e8;
+    margin-bottom: 22px;
+}
+
+/* Subsection heading */
+.help-article h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+/* Paragraph in article */
+.help-article p {
+    font-size: 14.5px;
+    color: #333;
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+/* Lists in article */
+.help-article ul,
+.help-article ol {
+    padding-left: 20px;
+    margin-bottom: 12px;
+}
+
+/* List items */
+.help-article li {
+    font-size: 14.5px;
+    color: #333;
+    line-height: 1.75;
+    margin-bottom: 4px;
+}
+
+/* Links in article */
+.help-article a {
+    color: var(--text-colour);
+    text-decoration: underline;
+}
+
+/* ── Responsive ── */
+/* Responsive styles */
+@media (max-width: 768px) {
+    .help-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .help-sidebar {
+        border-right: none;
+        border-bottom: 1.5px solid #d4d4dc;
+    }
+
+    .help-content {
+        padding: 24px 20px;
+    }
+}

@@ -1,0 +1,144 @@
+<!-- # AUTHOR:Jamie Buttigieg -->
+{% extends "base1.html" %}
+{% load static %}
+
+{% block title %}Contact Support - Sky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Home/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+
+  <h1>Contact Support</h1>
+  <p class="contact-subtitle">If you are experiencing issues accessing or using the Engineering Registry System, please complete the form below. A member of staff will respond as soon as possible.</p>
+
+  <div class="contact-layout">
+
+    <!-- Contact form section -->
+    <section class="contact-form-panel">
+      <form method="post" id="contactForm">
+        {% csrf_token %}
+
+        <div class="contact-field">
+          <input type="text" id="name" name="name" placeholder="Name *" required>
+          <small class="contact-error" id="nameError"></small>
+        </div>
+
+        <div class="contact-field">
+          <input type="email" id="email" name="email" placeholder="Work Email Address *" required>
+          <small class="contact-error" id="emailError"></small>
+        </div>
+
+        <div class="contact-field">
+          <input type="tel" id="phone" name="phone" placeholder="Phone Number">
+        </div>
+
+        <div class="contact-field">
+          <select id="subject" name="subject" required>
+            <option value="" disabled selected>Subject / Issue Category</option>
+            <option value="access">Account Access Issue</option>
+            <option value="login">Login Problem</option>
+            <option value="schedule">Schedule Page Issue</option>
+            <option value="teams">Teams Page Issue</option>
+            <option value="bug">Bug Report</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="contact-error" id="subjectError"></small>
+        </div>
+
+        <div class="contact-field">
+          <textarea id="message" name="message" placeholder="Message *" rows="6" maxlength="1000" required></textarea>
+          <small class="contact-error" id="messageError"></small>
+        </div>
+
+        <div id="formSuccess" class="contact-success hidden">
+          Your message has been sent. We will get back to you as soon as possible.
+        </div>
+
+        <div id="formError" class="contact-error-banner hidden">
+          Please fill in all required fields.
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+    </section>
+
+    <!-- Direct contact options sidebar -->
+    <aside class="contact-info-panel">
+      <h2>Direct Contact Options</h2>
+      <p>For urgent system access issues or outages, contact IT directly:</p>
+
+      <div class="contact-info-block">
+        <p class="contact-info-label">Call IT Support</p>
+        <p>Tap to dial: <strong>+44 0123 456 789</strong></p>
+      </div>
+
+      <div class="contact-info-block">
+        <p class="contact-info-label">Email IT Support</p>
+        <p>Tap to email: <strong>it.support@sky.com</strong></p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+  // Get the contact form element
+  const form = document.getElementById('contactForm');
+
+  // Add submit event listener to handle form validation
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    // Clear previous error messages
+    document.querySelectorAll('.contact-error').forEach(el => el.textContent = ''); // Clear field-specific errors
+    document.getElementById('formError').classList.add('hidden'); // Hide form error banner
+    document.getElementById('formSuccess').classList.add('hidden');
+
+    // Validate name field
+    const name = document.getElementById('name').value.trim();
+    if (!name) {
+      document.getElementById('nameError').textContent = 'Name is required.';
+      valid = false;
+    }
+
+    // Validate email field
+    const email = document.getElementById('email').value.trim();
+    if (!email) {
+      document.getElementById('emailError').textContent = 'Work email address is required.';
+      valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { // Simple email format validation
+      document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+
+    // Validate subject field
+    const subject = document.getElementById('subject').value;
+    if (!subject) {
+      document.getElementById('subjectError').textContent = 'Please select a subject.';
+      valid = false;
+    }
+
+    // Validate message field
+    const message = document.getElementById('message').value.trim();
+    if (!message) {
+      document.getElementById('messageError').textContent = 'Message is required.';
+      valid = false;
+    }
+
+    // If form is invalid, show error banner
+    if (!valid) {
+      document.getElementById('formError').classList.remove('hidden');
+      return;
+    }
+
+    // If valid, show success message and reset form
+    document.getElementById('formSuccess').classList.remove('hidden');
+    form.reset();
+  });
+</script>
+{% endblock %}

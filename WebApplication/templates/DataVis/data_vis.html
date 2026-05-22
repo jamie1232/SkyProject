@@ -1,0 +1,161 @@
+<!-- # AUTHOR:Jamie Buttigieg -->
+<!-- {# Extends the base template base2.html #} -->
+{% extends 'base2.html' %}
+<!-- {# Loads the static files tag for serving static assets #} -->
+{% load static %}
+
+<!-- {# Block for additional CSS #} -->
+{% block extra_css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/DataVis/data_vis.css' %}">
+{% endblock %}
+
+<!-- {# Page title block #} -->
+{% block title %}Data Visualisation - Sky Engineering{% endblock %}
+
+<!-- {# Main content block #} -->
+{% block content %}
+<div class="data-vis-card">
+  <h1>Data Visualisation</h1>
+  <p class="subtitle">Visual breakdown of teams, departments and meetings.</p>
+
+  <!-- Tab navigation buttons -->
+  <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap;">
+    <button class="tab-btn active" onclick="showTab('teams', this)">Teams</button>
+    <button class="tab-btn" onclick="showTab('departments', this)">Departments</button>
+    <button class="tab-btn" onclick="showTab('meetings', this)">Meetings</button>
+  </div>
+
+  <!-- Teams tab content -->
+  <div id="tab-teams" class="tab-content">
+    <div class="chart-grid">
+      <div class="chart-panel full-width">
+        <h2>Top 8 Teams by Number of Projects</h2>
+        <canvas id="teamsBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Departments tab content -->
+  <div id="tab-departments" class="tab-content" style="display:none;">
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <h2>Teams per Department (Bar)</h2>
+        <canvas id="deptBarChart"></canvas>
+      </div>
+      <div class="chart-panel">
+        <h2>Teams per Department (Pie)</h2>
+        <canvas id="deptPieChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meetings tab content -->
+  <div id="tab-meetings" class="tab-content" style="display:none;">
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <h2>Meetings by Platform (Doughnut)</h2>
+        <canvas id="meetingsDoughnut"></canvas>
+      </div>
+      <div class="chart-panel">
+        <h2>Meetings by Platform (Bar)</h2>
+        <canvas id="meetingsBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Color palette for charts
+  const COLORS = ['#cf673f','#d84f8d','#5d54f5','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796'];
+
+  // Parse JSON data from Django template variables
+  const teamLabels = JSON.parse('{{ teamlabels|safe }} ');
+  const teamCounts = JSON.parse('{{ teamcounts|safe }} ');
+  const deptLabels = JSON.parse('{{ departmentlabels|safe }} ');
+  const deptCounts = JSON.parse('{{ departmentcounts|safe }} ');
+  const meetingLabels = JSON.parse('{{ meetinglabels|safe }} ');
+  const meetingCounts = JSON.parse('{{ meetingcounts|safe }} ');
+
+  // Create bar chart for top 8 teams by projects
+  new Chart(document.getElementById('teamsBarChart'), {
+    type: 'bar',
+    data: {
+      labels: teamLabels,
+      datasets: [{ label: 'Projects', data: teamCounts, backgroundColor: COLORS, borderRadius: 8 }]
+    },
+    options: { // Add responsive and maintainAspectRatio options
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // Create bar chart for teams per department
+  new Chart(document.getElementById('deptBarChart'), {
+    type: 'bar',
+    data: {
+      labels: deptLabels,
+      datasets: [{ label: 'Teams', data: deptCounts, backgroundColor: COLORS, borderRadius: 8 }] // Add borderRadius for rounded bars
+    },
+    options: { 
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // Create pie chart for teams per department
+  new Chart(document.getElementById('deptPieChart'), {
+    type: 'pie',
+    data: {
+      labels: deptLabels,
+      datasets: [{ data: deptCounts, backgroundColor: COLORS, hoverOffset: 10 }] // Add hoverOffset for better interactivity
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  // Create doughnut chart for meetings by platform
+  new Chart(document.getElementById('meetingsDoughnut'), {
+    type: 'doughnut',
+    data: {
+      labels: meetingLabels,
+      datasets: [{ data: meetingCounts, backgroundColor: COLORS, hoverOffset: 10 }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  // Create bar chart for meetings by platform
+  new Chart(document.getElementById('meetingsBarChart'), {
+    type: 'bar',
+    data: {
+      labels: meetingLabels,
+      datasets: [{ label: 'Meetings', data: meetingCounts, backgroundColor: COLORS, borderRadius: 8 }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // Function to switch between tabs
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).style.display = 'block';
+    btn.classList.add('active');
+  }
+</script>
+{% endblock %} 

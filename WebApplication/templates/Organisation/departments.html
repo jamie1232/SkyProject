@@ -1,0 +1,35 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}Departments - Sky Engineering{% endblock %}
+
+{% block content %}
+<section class="form-card" style="padding: 2rem;">
+  <h1>Departments</h1>
+  <p>Browse all engineering departments at Sky.</p>
+
+  <form method="get" style="margin: 1.5rem 0;">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search by name..." style="padding: 0.5rem; min-width: 250px;">
+    <button type="submit" style="padding: 0.5rem 1rem;">Search</button>
+    {% if query %}
+      <a href="{% url 'departments' %}" style="margin-left: 0.5rem;">Clear</a>
+    {% endif %}
+  </form>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+    {% for d in departments %}
+      <article style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff;">
+        <h2 style="margin-top: 0; font-size: 1.25rem;">
+          <a href="{% url 'department_detail' pk=d.department_id %}">
+            {{ d.department_name }}
+          </a>
+        </h2>
+        <p><strong>Head:</strong> {{ d.get_head_name|default:"Not assigned" }}</p>
+        <p style="color: #666;">{{ d.department_description|default:""|truncatewords:20 }}</p>
+      </article>
+    {% empty %}
+      <p>No departments found{% if query %} matching "{{ query }}"{% endif %}.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

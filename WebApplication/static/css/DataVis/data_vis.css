@@ -1,0 +1,117 @@
+/*  AUTHOR:Jamie Buttigieg */
+
+/* CSS Variables */
+:root {
+    --grad-1: #cf673f;
+    --grad-2: #d84f8d;
+    --grad-3: #5d54f5;
+    --text-colour: #4f2ca3;
+    --panel-colour: #f6f6f8;
+    --input-border: #b9b9c2;
+}
+
+/* Data Visualization Card */
+.data-vis-card {
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(var(--panel-colour), var(--panel-colour)) padding-box,
+        linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3)) border-box;
+    padding: 24px;
+}
+
+.data-vis-card h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2), var(--grad-3));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-colour);
+    opacity: 0.8;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+/* Chart Grid Layout */
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Chart Panel */
+.chart-panel {
+    background: #fcfcfd;
+    border: 1.5px dashed #8c8c94;
+    border-radius: 22px;
+    padding: 20px;
+    min-height: 250px;
+}
+
+.chart-panel h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--text-colour);
+}
+
+.chart-panel canvas {
+    width: 100% !important;
+    height: 400px !important;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Tab Buttons */
+.tab-btn {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(to right, #cf673f, #d84f8d, #5d54f5) border-box;
+    color: #4f2ca3;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: linear-gradient(to right, #cf673f, #d84f8d, #5d54f5);
+    color: white;
+}
+
+/* Media Queries */
+@media (max-width: 992px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .data-vis-card {
+        border-radius: 18px;
+    }
+
+    .data-vis-card h1 {
+        font-size: 28px;
+    }
+
+    .chart-panel {
+        min-height: 450px;
+    }
+
+    .chart-panel canvas {
+        height: 180px !important;
+    }
+}

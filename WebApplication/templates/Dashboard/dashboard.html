@@ -1,0 +1,151 @@
+<!-- Author : Musa Syfullah Hamzah , Jamie Buttigieg -->
+
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Sky Engineering{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Dashboard/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-card">
+    <div class="dashboard-header-row">
+        <div>
+            <h1>Dashboard</h1>
+            <p class="dashboard-subtitle">
+                Welcome to the Sky Engineering management dashboard.
+            </p>
+        </div>
+
+        <div class="view-toggle">
+            <a href="?view=grid" class="{% if viewmode == 'grid' %}active-toggle{% endif %}">Grid View</a>
+            <a href="?view=list" class="{% if viewmode == 'list' %}active-toggle{% endif %}">List View</a>
+        </div>
+    </div>
+
+    <div class="{% if viewmode == 'list' %}stats-list{% else %}stats-grid{% endif %}">
+        <div class="stat-box">
+            <span class="stat-label">Teams</span>
+            <span class="stat-value">{{ totalteams }}</span>
+        </div>
+
+        <div class="stat-box">
+            <span class="stat-label">Departments</span>
+            <span class="stat-value">{{ totaldepartments }}</span>
+        </div>
+
+        <div class="stat-box">
+            <span class="stat-label">Users</span>
+            <span class="stat-value">{{ totalusers }}</span>
+        </div>
+
+        <div class="stat-box">
+            <span class="stat-label">Messages</span>
+            <span class="stat-value">{{ totalmessages }}</span>
+        </div>
+
+        <div class="stat-box">
+            <span class="stat-label">Sent Messages</span>
+            <span class="stat-value">{{ sentmessages }}</span>
+        </div>
+
+        <div class="stat-box">
+            <span class="stat-label">Draft Messages</span>
+            <span class="stat-value">{{ draftmessages }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-card">
+    <h2>Quick Access</h2>
+
+    <div class="{% if viewmode == 'list' %}dashboard-list{% else %}dashboard-grid{% endif %}">
+        <a href="{% url 'teams' %}" class="dashboard-tile">
+            <h3>Teams</h3>
+            <p>View engineering teams and related information.</p>
+        </a>
+
+        <a href="{% url 'departments' %}" class="dashboard-tile">
+            <h3>Departments</h3>
+            <p>Browse departments and their related teams.</p>
+        </a>
+
+        <a href="{% url 'organisation' %}" class="dashboard-tile">
+            <h3>Organisation</h3>
+            <p>View organisational structure and dependencies.</p>
+        </a>
+
+        <a href="{% url 'messaging:inbox' %}" class="dashboard-tile">
+            <h3>Messages</h3>
+            <p>Open inbox, sent messages, and drafts.</p>
+        </a>
+
+        <a href="{% url 'schedule' %}" class="dashboard-tile">
+            <h3>Schedule</h3>
+            <p>Manage meetings and upcoming schedules.</p>
+        </a>
+
+        <a href="{% url 'datavisualisation' %}" class="dashboard-tile">
+            <h3>Data Visualisation</h3>
+            <p>View charts and application insights.</p>
+        </a>
+    </div>
+</section>
+
+<section class="dashboard-card">
+    <div class="activity-header">
+        <div>
+            <h2>Activity & Notifications</h2>
+            <p class="dashboard-subtitle">
+                Recent messages and upcoming scheduled meetings.
+            </p>
+        </div>
+    </div>
+
+    <div class="{% if viewmode == 'list' %}activity-list{% else %}activity-grid{% endif %}">
+        <div class="activity-column">
+            <h3 class="activity-title">Recent Messages</h3>
+
+            {% for message in recentmessages %}
+                <div class="activity-item message-activity">
+                    <strong>{{ message.subject|default:"No subject" }}</strong>
+                    <p>
+                        From {{ message.sender.username }}
+                        {% if message.recipient %}
+                            to {{ message.recipient.username }}
+                        {% endif %}
+                    </p>
+                    <span>{{ message.updated_at|date:"d/m/Y H:i" }}</span>
+                </div>
+            {% empty %}
+                <p class="empty-state">No recent message activity available.</p>
+            {% endfor %}
+        </div>
+
+        <div class="activity-column">
+            <h3 class="activity-title">Upcoming Meetings</h3>
+
+            {% for meeting in upcomingmeetings %}
+                <div class="activity-item meeting-activity">
+                    <strong>{{ meeting.team }}</strong>
+                    <p>
+                        {{ meeting.date|date:"d/m/Y" }} at {{ meeting.time|time:"H:i" }}
+                        {% if meeting.platform %} · {{ meeting.platform }}{% endif %}
+                    </p>
+                    <span>
+                        {% if meeting.message %}
+                            {{ meeting.message|truncatechars:80 }}
+                        {% else %}
+                            Scheduled team meeting
+                        {% endif %}
+                    </span>
+                </div>
+            {% empty %}
+                <p class="empty-state">No upcoming meetings scheduled.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

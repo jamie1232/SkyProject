@@ -1,0 +1,122 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}Reports{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Reports/reports.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="reports-card">
+
+    <div class="reports-header">
+        <div>
+            <h1>Reports</h1>
+            <p class="subtitle">Generate PDF and Excel reports for Sky Engineering teams.</p>
+        </div>
+
+        <div class="report-actions">
+            <a class="report-button" href="{% url 'reports_pdf' %}">Export PDF</a>
+            <a class="report-button" href="{% url 'reports_excel' %}">Export Excel</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <h2>{{ total_teams }}</h2>
+            <p>Total Teams</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ active_teams }}</h2>
+            <p>Active Teams</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ inactive_teams }}</h2>
+            <p>Inactive / Other Teams</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ teams_without_managers|length }}</h2>
+            <p>Teams Without Managers</p>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h2>Teams Without Managers</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team ID</th>
+                        <th>Team Name</th>
+                        <th>Status</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for team in teams_without_managers %}
+                    <tr>
+                        <td>{{ team.teamID }}</td>
+                        <td>{{ team.teamName }}</td>
+                        <td>{{ team.status }}</td>
+                        <td>{{ team.contact|default:"No contact listed" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No teams without managers found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h2>Summary Report</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th>Department</th>
+                        <th>Manager</th>
+                        <th>Status</th>
+                        <th>Contact</th>
+                        <th>Members</th>
+                        <th>Skills</th>
+                        <th>Dependencies</th>
+                        <th>Repository</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in summary_rows %}
+                    <tr>
+                        <td>{{ row.team_name }}</td>
+                        <td>{{ row.department }}</td>
+                        <td>{{ row.manager }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>{{ row.contact }}</td>
+                        <td>{{ row.members }}</td>
+                        <td>{{ row.skills }}</td>
+                        <td>{{ row.dependencies }}</td>
+                        <td>{{ row.repository }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9">No team data found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
